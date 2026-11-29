@@ -19,7 +19,6 @@ bool Property npc_equip_others_allowed Auto
 bool Property npc_equip_player_allowed Auto 
 bool Property npc_equip_self_allowed Auto 
 bool Property quest_devices_allowed Auto 
-zadlibs libs_local = None 
 
 Event OnInit() 
     npc_equip_others_allowed = true 
@@ -29,12 +28,7 @@ Event OnInit()
     npc_unequip_player_allowed = true 
     npc_unequip_self_allowed = false 
     quest_devices_allowed = false
-    Setup() 
 EndEvent 
-
-Function Setup() 
-    libs_local=Game.GetFormFromFile(0x00F624, "Devious Devices - Integration.esm") as zadlibs
-EndFunction 
 
 Event OnConfigOpen()
     Pages = new String[1]
@@ -66,7 +60,7 @@ Function PageOptions()
     AddHeaderOption("")
     AddToggleOptionST("Quest_Devices_Allowed","Allow Quest Devices to be Equipped",quest_devices_allowed)
     AddToggleOptionST("DebugKeyToggle","Debug functions key",debug_key_allowed)
-    AddKeyMapOptionST("DebugKeySet", "Ability to call the LLM Actions Fuctions", debug_key)
+    AddKeyMapOptionST("DebugKeySet", "Manage devices as an NPC", debug_key)
 EndFunction
 
 ; --------------------------------------------
@@ -159,9 +153,7 @@ State DebugKeySet
         endif 
     EndEvent
     Event OnHighlightST()
-        SetInfoText( \
-            "Will allow the player to call LLM functions directly. This is useful if the LLM fails to select the right action.\n" \
-          + "It was also useful when debugging the code :) .\n")
+        SetInfoText("Aim at an NPC, then choose whose devices they manage.")
     EndEvent
 EndState
 
@@ -186,82 +178,45 @@ Event OnKeyDown(int key_code)
             return 
         endif 
 
-        String name = "belt"
-        Keyword kword = skynet_DeviousScript.Name_to_Keyword(libs_local, name) 
-        if kword != None 
-            int target_self = 0
-            int target_other = 1
-            int target_player = 2
-            int cancel = 3 
+        ManageDevicesAsNPC(speaker)
+    endif
+EndEvent
 
-            bool[] equipped = new Bool[3]
-            String[] buttons = new String[4]
-            int i = 0 
-            Actor target_other_actor = None 
-            Actor player = Game.GetPlayer() 
-            while i < cancel 
-                Actor target = None 
-                String label = ""
-                if i == target_self 
-                    target = speaker 
-                    label = "self"
-                elseif i == target_other
-                    label = "other"
-                    Actor[] actors = MiscUtil.ScanCellActors(player, 1000)
-                    int j = actors.length - 1 
-                    while 0 <= j && target == None 
-                        if actors[j] != player && actors[j] != speaker 
-                            target = actors[j] 
-                            target_other_actor = target
-                        endif 
-                        j -= 1
-                    endwhile
-                elseif i == target_player 
-                    target = player 
-                    label = "player"
-                endif 
+Function ManageDevicesAsNPC(Actor speaker)
+    if speaker.IsChild()
+        return
+    endif
 
-                if target != None 
-                    if target.WornHasKeyword(kword)
-                        buttons[i] = "Unequip on "+label 
-                        equipped[i] = true
-                    else 
-                        buttons[i] = "Equip on "+label 
-                        equipped[i] = false
-                    endif 
-                else 
-                    buttons[i] = "No "+label+" found" 
-                endif 
-                i += 1 
-            endwhile 
-            buttons[cancel] = "Cancel"
+    Actor player = Game.GetPlayer()
+    Actor[] nearby = MiscUtil.ScanCellActors(player, 1000)
+    Actor[] targets = new Actor[128]
+    targets[0] = speaker
+    targets[1] = player
 
-            int button = SkyMessage.ShowArray("Unequip/Equip "+name+" on:", buttons, getIndex = true) as int  
-            if 0 <= button && button < cancel
-                String debug_str = ""
-                if button == target_self
-                    debug_str = "self"
-                elseif button == target_player
-                    debug_str = "player"
-                elseif target_other_actor != None
-                    debug_str = target_other_actor.GetDisplayName()
-                endif
+    UIListMenu menu = UIExtensions.GetMenu("UIListMenu") as UIListMenu
+    menu.AddEntryItem("Self (" + speaker.GetDisplayName() + ")")
+    menu.AddEntryItem("Player")
 
-                if debug_str != ""
-                    String params = "{\"debug_target\":\""+debug_str+"\"}"
-                    if equipped[button]
-                        skynet_DeviousScript.ExtCmdUnequip(speaker, params, name)
-                    else
-                        skynet_DeviousScript.LockDeviceOnActor(speaker, params, libs_local.beltIron)
-                    endif
-                endif
-            endif
-        else 
-            Debug.Notification("skyrimnet_UNDNG_MCM invalid device name:"+name)
-        endif 
-        ; code
-    endif 
-EndEvent 
+    int count = 2
+    int i = 0
+    while i < nearby.Length && count < targets.Length - 1
+        Actor candidate = nearby[i]
+        if candidate != None && candidate != speaker && candidate != player && !candidate.IsChild()
+            targets[count] = candidate
+            menu.AddEntryItem(candidate.GetDisplayName())
+            count += 1
+        endif
+        i += 1
+    endwhile
+
+    menu.AddEntryItem("Cancel")
+    menu.OpenMenu()
+    int selection = menu.GetResultInt()
+    if selection >= 0 && selection < count
+        groups.UpdateDevices(targets[selection], speaker, quest_devices_allowed)
+    endif
+EndFunction
+
 
 Function Trace(String msg, bool notification=false) 
     if notification 

@@ -14,7 +14,6 @@ Function Setup()
     SkyrimNetApi.RegisterEventSchema("DDUDNG","SkyrimNet_DDUDNG Event","Events related to actors wearing DDNG devices","[{\"name\":\"info\",\"type\":0,\"required\":true,\"description\":\"Event Info\"}]","{\"recent_events\":\"{{info}}\",\"raw\":\"{{info}}\",\"compact\":\"{{info}}\",\"verbose\":\"{{info}}\"}",true,20000)
     groups.Setup()
     skyrimnet_UDNG_MCM mcm = (groups as Quest) as skyrimnet_UDNG_MCM
-    mcm.Setup()
     skynet_DeviousScript.RegisterDeviousActions(mcm)
     skynet_DeviousScript.RegisterDeviousDecorators()
     RegisterForModEvent("DeviceActorOrgasm", "OnOrgasm")

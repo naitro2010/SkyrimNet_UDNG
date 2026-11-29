@@ -28,24 +28,34 @@ Function Setup()
     JValue.retain(group_devices) 
 EndFunction 
 
-Function UpdateDevices(Actor target) 
+Function UpdateDevices(Actor target, Actor originator = None, bool allowQuestDevices = false)
+    String actorName = "player"
+    if originator != None
+        if target.IsChild()
+            return
+        endif
+        actorName = originator.GetDisplayName()
+    endif
     String[] style_buttons = Utility.CreateStringArray(style_cancel + 1) 
-    style_buttons[style_forcefully] = "Forcefully by player"
-    style_buttons[style_normally] = "by player"
-    style_buttons[style_gently] = "Gently by player"
+    style_buttons[style_forcefully] = "Forcefully by " + actorName
+    style_buttons[style_normally] = "by " + actorName
+    style_buttons[style_gently] = "Gently by " + actorName
     style_buttons[style_silently] = "(Silently)"
     style_buttons[style_cancel] = "Cancel"
 
     String msg = "How does "+target.getDisplayName() +" change devices: \n" \
         +" (Silently) with no message to LLM." 
+    if originator != None
+        msg = "How should " + actorName + " change devices on " + target.GetDisplayName() + "?"
+    endif
     int style = SkyMessage.ShowArray(msg, style_buttons, getIndex = true) as int 
     if style < 0 || style >= style_cancel
         return 
     endif 
-    ChangeGroup(style, target) 
+    ChangeGroup(style, target, originator, allowQuestDevices)
 EndFunction 
 
-Function ChangeGroup(int style, Actor target) 
+Function ChangeGroup(int style, Actor target, Actor originator = None, bool allowQuestDevices = false)
     int Done = JArray.count(group_devices) 
     String[] buttons = Utility.CreateStringArray(Done + 1) 
     String[] names = Utility.CreateStringArray(Done) 
@@ -101,7 +111,7 @@ Function ChangeGroup(int style, Actor target)
         if button < 0
             button = Done
         elseif button < Done 
-            equipped_current[button] = ChangeDevices(target, devices[button])
+            equipped_current[button] = ChangeDevices(target, devices[button], originator, allowQuestDevices)
         endif 
     endwhile 
 
@@ -146,11 +156,14 @@ Function ChangeGroup(int style, Actor target)
         i += 1 
     endwhile 
 
+    if originator == None
+        originator = player
+    endif
     String msg = "" 
     int type = 0
     while type < 2 
         if type_names[type] != "" 
-            msg = msg + player.GetDisplayName()+type_desc[type]+target.GetDisplayName() \
+            msg = msg + originator.GetDisplayName()+type_desc[type]+target.GetDisplayName() \
                 +" the following: "+type_names[type]+". "
         endif 
         type += 1
@@ -159,10 +172,10 @@ Function ChangeGroup(int style, Actor target)
         return
     endif
     Debug.Notification(msg)
-    SkyrimNetApi.DirectNarration(msg, player, target) 
+    SkyrimNetApi.DirectNarration(msg, originator, target)
 EndFunction
 
-int Function ChangeDevices(Actor target, int devices)
+int Function ChangeDevices(Actor target, int devices, Actor originator = None, bool allowQuestDevices = false)
     uilistmenu listMenu = uiextensions.GetMenu("UIListMenu") as uilistmenu
     int button = 0
     int cancel = JArray.count(devices)
@@ -187,21 +200,38 @@ int Function ChangeDevices(Actor target, int devices)
         return wearing
     endif
 
-    int chastity_keys = AddKeys(target, zlibs.chastityKey, 1)
-    int restraints_keys = AddKeys(target, zlibs.restraintsKey, 2)
-    int piercing_keys = AddKeys(target, zlibs.piercingKey, 1)
-
     int selected = Jarray.getObj(devices, button) 
     Armor inventory = JMap.GetForm(selected, "formInventory") as Armor 
     Armor rendered = JMap.getForm(selected, "formRendered") as Armor 
     Keyword kword = JMap.GetForm(selected,"keyword") as Keyword
-    if selected == wearing 
-        Bool success = zlibs.UnLockDevice(target, inventory, rendered, destroyDevice = true)
+    bool removing = selected == wearing
+    bool npcAction = originator != None
+    if npcAction
+        if (removing || wearing != -1) && !skynet_DeviousScript.TargetAllowed(originator, target, false)
+            Debug.Notification("NPC unequip is disabled for this target.")
+            return wearing
+        endif
+        if !removing && !skynet_DeviousScript.TargetAllowed(originator, target, true)
+            Debug.Notification("NPC equip is disabled for this target.")
+            return wearing
+        endif
+        if !removing && !allowQuestDevices && (skynet_DeviousScript.IsBlockedDevice(inventory) || skynet_DeviousScript.IsBlockedDevice(rendered))
+            Debug.Notification("NPC equip is disabled for this device.")
+            return wearing
+        endif
+    endif
+
+    int chastity_keys = AddKeys(target, zlibs.chastityKey, 1)
+    int restraints_keys = AddKeys(target, zlibs.restraintsKey, 2)
+    int piercing_keys = AddKeys(target, zlibs.piercingKey, 1)
+
+    if removing
+        Bool success = zlibs.UnLockDevice(target, inventory, rendered, destroyDevice = true, genericonly = npcAction)
         if success 
             wearing = -1
         endif 
     elseif wearing == -1 
-        Bool success = zlibs.LockDevice(target, inventory, force = true)
+        Bool success = zlibs.LockDevice(target, inventory, force = !npcAction)
         if success 
             wearing = selected 
         endif 
