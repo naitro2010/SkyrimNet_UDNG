@@ -52,197 +52,70 @@ EndFunction
 
 Function RegisterDeviousActions(skyrimnet_UDNG_MCM mcm) global
 
-    String refinement = "" 
+    String refinement = ""
     if !mcm.npc_unequip_others_allowed
         refinement = "other NPCs"
-    endif 
+    endif
     if !mcm.npc_unequip_self_allowed
-        if refinement != "" 
+        if refinement != ""
             refinement += ", "
-        endif 
+        endif
         refinement += "themselves"
-    endif 
+    endif
     if !mcm.npc_unequip_player_allowed
-        if refinement != "" 
+        if refinement != ""
             refinement += ", "
-        endif 
+        endif
         refinement += "player"
-    endif 
+    endif
 
     if refinement != ""
         refinement = "; target may not be: "+refinement
-    endif 
+    endif
 
+    UnregisterLegacyUnlockActions()
 
     SkyrimNetApi.RegisterSubCategory("BDSMUNLOCK","unlock a gag, collar, chastity belt, or other BDSM device on a target","skynet_DeviousScript","DDNG_IsEligible","",1,"","UNEQUIP")
 
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipCollar", "Remove a collar on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipCollar_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipCollar", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
+    SkyrimNetApi.RegisterAction("UnlockDevice", "Unlock one device a target is wearing. Without the matching key the attempt can fail"+refinement, \
+                                "skynet_DeviousScript", "UnlockDevice_IsEligible", \
+                                "skynet_DeviousScript", "UnlockDevice", \
+                                "", "PAPYRUS_NESTED_ACTION", \
+                                1, "{\"target\": \"Actor\", \"device\": \"exact device name from the target's Locked Devices list\"}","UNEQUIP")
+EndFunction
 
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipBelt", "Remove a Chastity Belt on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBelt_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBelt", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipGag", "Remove a Gag on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipGag_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipGag", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipBinder", "Remove an Armbinder on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBinder_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBinder", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipYoke", "Remove a yoke on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipYoke_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipYoke", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipElbowTie", "Remove an elbow tie on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipElbowTie_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipElbowTie", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipStraitJacket", "Remove a strait jacket on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipStraitJacket_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipStraitJacket", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipCorset", "Remove a corset on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipCorset_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipCorset", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipHood", "Remove a hood on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHood_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHood", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipHobbleSkirt", "Remove a hobble skirt on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHobbleSkirt_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHobbleSkirt", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipGloves", "Remove gloves on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipGloves_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipGloves", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipSuit", "Remove a suit on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipSuit_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipSuit", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipHarness", "Remove a harness on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHarness_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipHarness", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipBlindfold", "Remove a blindfold on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBlindfold_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBlindfold", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipAnkleShackles", "Remove ankle shackles on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipAnkleShackles_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipAnkleShackles", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipClamps", "Remove clamps on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipClamps_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipClamps", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipPlugVaginal", "Remove a vaginal plug on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPlugVaginal_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPlugVaginal", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipPlugAnal", "Remove an anal plug on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPlugAnal_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPlugAnal", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipPiercingsNipple", "Remove nipple piercings on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPiercingsNipple_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPiercingsNipple", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipPiercingsVaginal", "Remove vaginal piercings on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPiercingsVaginal_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPiercingsVaginal", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipArmCuffs", "Remove arm cuffs on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipArmCuffs_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipArmCuffs", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipLegCuffs", "Remove leg cuffs on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipLegCuffs_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipLegCuffs", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipBra", "Remove a bra on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBra_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipBra", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-    
-
-           SkyrimNetApi.RegisterAction("ExtCmdUnequipPetSuit", "Remove a pet suit on the target actor"+refinement, \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPetSuit_IsEligible", \
-                                    "skynet_DeviousScript", "ExtCmdUnequipPetSuit", \
-                                    "", "PAPYRUS_NESTED_ACTION", \
-                                    1, "{\"target\": \"Actor\"}","UNEQUIP") 
-                
+; Removes the per-device actions of earlier versions.
+Function UnregisterLegacyUnlockActions() global
+    String[] names = new String[22]
+    names[0] = "Collar"
+    names[1] = "Belt"
+    names[2] = "Gag"
+    names[3] = "Binder"
+    names[4] = "Yoke"
+    names[5] = "ElbowTie"
+    names[6] = "StraitJacket"
+    names[7] = "Corset"
+    names[8] = "Hood"
+    names[9] = "HobbleSkirt"
+    names[10] = "Gloves"
+    names[11] = "Suit"
+    names[12] = "Harness"
+    names[13] = "Blindfold"
+    names[14] = "AnkleShackles"
+    names[15] = "Clamps"
+    names[16] = "PlugVaginal"
+    names[17] = "PlugAnal"
+    names[18] = "PiercingsNipple"
+    names[19] = "PiercingsVaginal"
+    names[20] = "ArmCuffs"
+    names[21] = "LegCuffs"
+    int i = names.Length
+    while 0 < i
+        i -= 1
+        SkyrimNetApi.UnregisterAction("ExtCmdUnequip"+names[i])
+    endwhile
+    SkyrimNetApi.UnregisterAction("ExtCmdUnequipBra")
+    SkyrimNetApi.UnregisterAction("ExtCmdUnequipPetSuit")
 EndFunction
 
 ; -------------------------------- 
@@ -285,69 +158,6 @@ bool Function TargetAllowed(Actor akOriginator, Actor akTarget, bool locking) gl
     return true 
 EndFunction 
 
-Keyword Function Name_to_Keyword(zadlibs libs_local, String name) global
-    if name == "collar" 
-        return libs_local.zad_DeviousCollar
-    elseif name == "belt"
-        return libs_local.zad_DeviousBelt
-    elseif name == "Gag"
-        return libs_local.zad_DeviousGag
-    elseif name == "Binder"
-        return libs_local.zad_DeviousHeavyBondage
-    elseif name == "Yoke"
-        return libs_local.zad_DeviousYoke
-    elseif name == "ElbowTie"
-        return libs_local.zad_DeviousHeavyBondage
-    elseif name == "StraitJacket"
-        return libs_local.zad_DeviousHeavyBondage
-    elseif name == "Corset"
-        return libs_local.zad_DeviousCorset
-    elseif name == "Hood"
-        return libs_local.zad_DeviousHood
-    elseif name == "HobbleSkirt"
-        return libs_local.zad_DeviousHobbleSkirt
-    elseif name == "Gloves"
-        return libs_local.zad_DeviousGloves
-    elseif name == "Suit"
-        return libs_local.zad_DeviousSuit
-    elseif name == "Harness"
-        return libs_local.zad_DeviousHarness
-    elseif name == "Blindfold"
-        return libs_local.zad_DeviousBlindfold
-    elseif name == "AnkleShackles"
-        return libs_local.zad_DeviousAnkleShackles
-    elseif name == "Clamps"
-        return libs_local.zad_DeviousClamps
-    elseif name == "PlugVaginal"
-        return libs_local.zad_DeviousPlugVaginal
-    elseif name == "PlugAnal"
-        return libs_local.zad_DeviousPlugAnal
-    elseif name == "PiercingsNipple"
-        return libs_local.zad_DeviousPiercingsNipple
-    elseif name == "PiercingsVaginal"
-        return libs_local.zad_DeviousPiercingsVaginal
-    elseif name == "ArmCuffs"
-        return libs_local.zad_DeviousArmCuffs
-    elseif name == "LegCuffs"
-        return libs_local.zad_DeviousLegCuffs
-    elseif name == "Bra"
-        return libs_local.zad_DeviousBra
-    elseif name == "PetSuit"
-        return libs_local.zad_DeviousPetSuit
-    endif 
-    return None 
-EndFunction 
-
-bool Function ExtCmdUnequip_IsEligible(Actor akActor, String device_name) global
-;    Debug.Trace("[SkyrimNet_UDNG] ExtCmdUnequip_IsEligible " + akActor.GetDisplayName()+" "+device_name)
-
-    if akActor.IsInCombat()
-        Debug.Trace("[SkyrimNet_UDNG] ExtCmdUnequip_IsEligible: " + akActor.GetDisplayName() + " is in combat. Not Eligible.")
-        return false
-    endif
-
-    return true
-EndFunction
 
 ; Resolves "target", or "debug_target" (self, player or a nearby actor's display name) from the debug key.
 ; GetJsonActor can't be used for debug_target, since the nearby targets are preloaded by the C code.
@@ -376,311 +186,152 @@ Actor Function ResolveTarget(Actor akOriginator, String paramsJson) global
     return None
 EndFunction
 
-Function ExtCmdUnequip(Actor akOriginator, String paramsJson, String name ) global
+; --------------------------------
+; Unlock
+; --------------------------------
+
+String Function UnlockCooldownKey() global
+    return "SkyrimNetUDNG_UnlockCooldownUntil"
+EndFunction
+
+bool Function UnlockDevice_IsEligible(Actor akActor, string contextJson, string paramsJson) global
+    if akActor.IsChild() || akActor.IsInCombat()
+        return false
+    endif
+    return Utility.GetCurrentGameTime() >= StorageUtil.GetFloatValue(akActor, UnlockCooldownKey())
+EndFunction
+
+; Device slot keywords. Heavy bondage covers armbinders, yokes, elbow ties and straitjackets.
+Keyword[] Function UnlockKeywords(zadlibs libs) global
+    Keyword[] kws = new Keyword[24]
+    kws[0] = libs.zad_DeviousBelt
+    kws[1] = libs.zad_DeviousBra
+    kws[2] = libs.zad_DeviousCollar
+    kws[3] = libs.zad_DeviousArmCuffs
+    kws[4] = libs.zad_DeviousLegCuffs
+    kws[5] = libs.zad_DeviousHeavyBondage
+    kws[6] = libs.zad_DeviousHobbleSkirt
+    kws[7] = libs.zad_DeviousAnkleShackles
+    kws[8] = libs.zad_DeviousPetSuit
+    kws[9] = libs.zad_DeviousCorset
+    kws[10] = libs.zad_DeviousClamps
+    kws[11] = libs.zad_DeviousGloves
+    kws[12] = libs.zad_DeviousHood
+    kws[13] = libs.zad_DeviousSuit
+    kws[14] = libs.zad_DeviousGag
+    kws[15] = libs.zad_DeviousPlugVaginal
+    kws[16] = libs.zad_DeviousPlugAnal
+    kws[17] = libs.zad_DeviousHarness
+    kws[18] = libs.zad_DeviousBlindfold
+    kws[19] = libs.zad_DeviousBoots
+    kws[20] = libs.zad_DeviousPiercingsNipple
+    kws[21] = libs.zad_DeviousPiercingsVaginal
+    kws[22] = libs.zad_DeviousBondageMittens
+    kws[23] = libs.zad_DeviousPonyGear
+    return kws
+EndFunction
+
+; Index into UnlockKeywords of the worn device named `name` (inventory or rendered name, case-insensitive), or -1.
+int Function FindWornDevice(zadlibs libs, Keyword[] kws, Actor akTarget, String name) global
+    int i = 0
+    while i < kws.Length
+        Armor inventory = None
+        if kws[i] != None && akTarget.WornHasKeyword(kws[i])
+            inventory = libs.GetWornDevice(akTarget, kws[i])
+        endif
+        if inventory != None
+            if inventory.GetName() == name
+                return i
+            endif
+            Armor rendered = libs.GetRenderedDevice(inventory)
+            if rendered != None && rendered.GetName() == name
+                return i
+            endif
+        endif
+        i += 1
+    endwhile
+    return -1
+EndFunction
+
+String Function WornDeviceNames(zadlibs libs, Keyword[] kws, Actor akTarget) global
+    String names = ""
+    int i = 0
+    while i < kws.Length
+        if kws[i] != None && akTarget.WornHasKeyword(kws[i])
+            Armor inventory = libs.GetWornDevice(akTarget, kws[i])
+            if inventory != None
+                if names != ""
+                    names += ", "
+                endif
+                names += inventory.GetName()
+            endif
+        endif
+        i += 1
+    endwhile
+    return names
+EndFunction
+
+bool Function RollUnlock(Actor akOriginator, skyrimnet_UDNG_MCM mcm) global
+    float chance = mcm.npc_unlock_chance
+    Faction smiths = Game.GetFormFromFile(0x05091D, "Skyrim.esm") as Faction
+    if smiths != None && akOriginator.IsInFaction(smiths)
+        chance = mcm.npc_unlock_smith_chance
+    endif
+    return Utility.RandomFloat(0.0, 100.0) < chance
+EndFunction
+
+Function UnlockDevice(Actor akOriginator, string contextJson, string paramsJson) global
     Actor akTarget = ResolveTarget(akOriginator, paramsJson)
     if akOriginator == None || akTarget == None || akTarget.IsChild()
         return
     endif
-    if !TargetAllowed(akOriginator, akTarget,false)
+    if !TargetAllowed(akOriginator, akTarget, false)
         return
     endif
-
-    zadLibs libs_local=Game.GetFormFromFile(0x00F624, "Devious Devices - Integration.esm") as zadlibs
-    if libs_local == None
-        return
-    endif
-    Keyword kword = Name_to_Keyword(libs_local, name)
-    if kword == None
-        SendPapyrusEvent("ExCmdUnequip unknown device name:"+name, akOriginator)
+    zadlibs libs = Game.GetFormFromFile(0x00F624, "Devious Devices - Integration.esm") as zadlibs
+    skyrimnet_UDNG_MCM mcm = Game.GetFormFromFile(0x00800, "SkyrimNetUDNG.esp") as skyrimnet_UDNG_MCM
+    if libs == None || mcm == None
         return
     endif
 
     String o_name = akOriginator.GetDisplayName()
     String t_name = akTarget.GetDisplayName()
-    if !akTarget.WornHasKeyword(kword)
-        Debug.Trace("[SkyrimNet_UDNG] ExCmdUnequip target not wearing keyword "+kword)
-        SendPapyrusEvent(o_name+" tried to unlock a "+name+" on "+t_name+", but "+t_name+" isn't wearing one", akOriginator)
+    String name = SkyrimNetApi.GetJsonString(paramsJson, "device", "")
+    Keyword[] kws = UnlockKeywords(libs)
+    int found = FindWornDevice(libs, kws, akTarget, name)
+    if found < 0
+        Debug.Trace("[SkyrimNet_UDNG] UnlockDevice no worn device named '"+name+"' on "+t_name)
+        SendPapyrusEvent(o_name+" looked for a "+name+" to unlock on "+t_name+", but "+t_name+" is wearing: "+WornDeviceNames(libs, kws, akTarget), akOriginator)
         return
     endif
 
-    Debug.Trace("[SkyrimNet_UDNG] ExtCmdUnequip "+o_name+" > "+t_name+" with "+name)
-    if (libs_local.UnlockDeviceByKeyword(akTarget,kword))
-        ; was causing `warning: Assigning None to a non-object variable named "::temp57"`
-        SendPapyrusEvent(o_name+" unlocks a "+name+" on "+t_name, akOriginator)
-        Debug.Trace("[SkyrimNet_UDNG] ExtCmdUnequip success")
+    Keyword kw = kws[found]
+    Armor inventory = libs.GetWornDevice(akTarget, kw)
+    Armor rendered = libs.GetRenderedDevice(inventory)
+    String device = inventory.GetName()
+    if !mcm.quest_devices_allowed && (IsBlockedDevice(inventory) || IsBlockedDevice(rendered))
+        SendPapyrusEvent(o_name+" can't unlock "+t_name+"'s "+device+"; its lock resists all attempts", akOriginator)
+        return
+    endif
+
+    Key deviceKey = libs.GetDeviceKey(inventory)
+    bool hasKey = deviceKey != None && akOriginator.GetItemCount(deviceKey) > 0
+    if !hasKey && !RollUnlock(akOriginator, mcm)
+        StorageUtil.SetFloatValue(akOriginator, UnlockCooldownKey(), Utility.GetCurrentGameTime() + mcm.npc_unlock_cooldown_hours / 24.0)
+        SendPapyrusEvent(o_name+" tried to unlock "+t_name+"'s "+device+" without a key, and failed", akOriginator)
+        return
+    endif
+
+    if !libs.UnlockDevice(akTarget, inventory, rendered, kw, false, !mcm.quest_devices_allowed)
+        SendPapyrusEvent(o_name+" tried, and failed, to unlock "+t_name+"'s "+device, akOriginator)
+        return
+    endif
+    if hasKey
+        SendPapyrusEvent(o_name+" unlocks "+t_name+"'s "+device+" with a key", akOriginator)
     else
-        SendPapyrusEvent(o_name+" tried, and failed, to unlock a "+name+" on "+t_name, akOriginator)
-        Debug.Trace("[SkyrimNet_UDNG] ExtCmdUnequip failed")
-    EndIf
+        SendPapyrusEvent(o_name+" manages to unlock "+t_name+"'s "+device+" without a key", akOriginator)
+    endif
 EndFunction
-
-; -------------------------------- 
-; Device Functions 
-; -------------------------------- 
-
-; -----
-; Collar
-; ----- 
-bool Function ExtCmdUnequipCollar_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "collar") 
-EndFunction
-
-Function ExtCmdUnequipCollar(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "collar")
-EndFunction 
-
-; -----
-; Belt
-; ----- 
-bool Function ExtCmdUnequipBelt_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Belt") 
-EndFunction
-
-Function ExtCmdUnequipBelt(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Belt")
-EndFunction 
-
-; -----
-; Gag
-; ----- 
-bool Function ExtCmdUnequipGag_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Gag") 
-EndFunction
-
-Function ExtCmdUnequipGag(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Gag")
-EndFunction 
-
-; -----
-; Binder
-; ----- 
-bool Function ExtCmdUnequipBinder_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Binder") 
-EndFunction
-
-Function ExtCmdUnequipBinder(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Binder")
-EndFunction 
-
-; -----
-; Yoke
-; ----- 
-bool Function ExtCmdUnequipYoke_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Yoke") 
-EndFunction
-
-Function ExtCmdUnequipYoke(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Yoke")
-EndFunction 
-
-; -----
-; ElbowTie
-; ----- 
-bool Function ExtCmdUnequipElbowTie_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "ElbowTie") 
-EndFunction
-
-Function ExtCmdUnequipElbowTie(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "ElbowTie")
-EndFunction 
-
-; -----
-; StraitJacket
-; ----- 
-bool Function ExtCmdUnequipStraitJacket_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "StraitJacket") 
-EndFunction
-
-Function ExtCmdUnequipStraitJacket(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "StraitJacket")
-EndFunction 
-
-; -----
-; Corset
-; ----- 
-bool Function ExtCmdUnequipCorset_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Corset") 
-EndFunction
-
-Function ExtCmdUnequipCorset(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Corset")
-EndFunction 
-
-; -----
-; Hood
-; ----- 
-bool Function ExtCmdUnequipHood_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Hood") 
-EndFunction
-
-Function ExtCmdUnequipHood(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Hood")
-EndFunction 
-
-; -----
-; HobbleSkirt
-; ----- 
-bool Function ExtCmdUnequipHobbleSkirt_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "HobbleSkirt") 
-EndFunction
-
-Function ExtCmdUnequipHobbleSkirt(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "HobbleSkirt")
-EndFunction 
-
-; -----
-; Gloves
-; ----- 
-bool Function ExtCmdUnequipGloves_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Gloves") 
-EndFunction
-
-Function ExtCmdUnequipGloves(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Gloves")
-EndFunction 
-
-; -----
-; Suit
-; ----- 
-bool Function ExtCmdUnequipSuit_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Suit") 
-EndFunction
-
-Function ExtCmdUnequipSuit(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Suit")
-EndFunction 
-
-; -----
-; Harness
-; ----- 
-bool Function ExtCmdUnequipHarness_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Harness") 
-EndFunction
-
-Function ExtCmdUnequipHarness(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Harness")
-EndFunction 
-
-; -----
-; Blindfold
-; ----- 
-bool Function ExtCmdUnequipBlindfold_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Blindfold") 
-EndFunction
-
-Function ExtCmdUnequipBlindfold(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Blindfold")
-EndFunction 
-
-; -----
-; AnkleShackles
-; ----- 
-bool Function ExtCmdUnequipAnkleShackles_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "AnkleShackles") 
-EndFunction
-
-Function ExtCmdUnequipAnkleShackles(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "AnkleShackles")
-EndFunction 
-
-; -----
-; Clamps
-; ----- 
-bool Function ExtCmdUnequipClamps_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Clamps") 
-EndFunction
-
-Function ExtCmdUnequipClamps(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Clamps")
-EndFunction 
-
-; -----
-; PlugVaginal
-; ----- 
-bool Function ExtCmdUnequipPlugVaginal_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "PlugVaginal") 
-EndFunction
-
-Function ExtCmdUnequipPlugVaginal(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "PlugVaginal")
-EndFunction 
-
-; -----
-; PlugAnal
-; ----- 
-bool Function ExtCmdUnequipPlugAnal_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "PlugAnal") 
-EndFunction
-
-Function ExtCmdUnequipPlugAnal(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "PlugAnal")
-EndFunction 
-
-; -----
-; PiercingsNipple
-; ----- 
-bool Function ExtCmdUnequipPiercingsNipple_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "PiercingsNipple") 
-EndFunction
-
-Function ExtCmdUnequipPiercingsNipple(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "PiercingsNipple")
-EndFunction 
-
-; -----
-; PiercingsVaginal
-; ----- 
-bool Function ExtCmdUnequipPiercingsVaginal_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "PiercingsVaginal") 
-EndFunction
-
-Function ExtCmdUnequipPiercingsVaginal(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "PiercingsVaginal")
-EndFunction 
-
-; -----
-; ArmCuffs
-; ----- 
-bool Function ExtCmdUnequipArmCuffs_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "ArmCuffs") 
-EndFunction
-
-Function ExtCmdUnequipArmCuffs(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "ArmCuffs")
-EndFunction 
-
-; -----
-; LegCuffs
-; ----- 
-bool Function ExtCmdUnequipLegCuffs_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "LegCuffs") 
-EndFunction
-
-Function ExtCmdUnequipLegCuffs(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "LegCuffs")
-EndFunction 
-
-; -----
-; Bra
-; ----- 
-bool Function ExtCmdUnequipBra_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "Bra") 
-EndFunction
-
-Function ExtCmdUnequipBra(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "Bra")
-EndFunction 
-
-; -----
-; PetSuit
-; ----- 
-bool Function ExtCmdUnequipPetSuit_IsEligible(Actor akActor, string contextJson, string paramsJson) global
-    return ExtCmdUnequip_IsEligible(akActor, "PetSuit") 
-EndFunction
-
-Function ExtCmdUnequipPetSuit(Actor akOriginator, string contextJson, string paramsJson) global
-    ExtCmdUnequip(akOriginator, paramsJson, "PetSuit")
-EndFunction 
 
 ;-------------------------------------------------------------------
 ; Decorators

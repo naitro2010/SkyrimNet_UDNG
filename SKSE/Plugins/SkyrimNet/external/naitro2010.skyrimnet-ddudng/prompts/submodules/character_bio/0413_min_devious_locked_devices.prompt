@@ -1,0 +1,12 @@
+{% if render_mode == "action" %}
+{# Worn lockable devices per nearby actor; UnlockDevice's device parameter must be one of these names #}
+### Locked Devices
+{% if worn_has_keyword(player.UUID, "zad_Lockable") %}
+- {{ decnpc(player.UUID).name }}: {% for slot, item in get_worn_equipment(player.UUID) %}{% for kw in item.keywords %}{% if kw.editorID == "zad_Lockable" %}{{ item.name }}; {% endif %}{% endfor %}{% endfor %}
+{% endif %}
+{% for nearby in get_nearby_npc_list(player.UUID) %}
+{% if worn_has_keyword(nearby.UUID, "zad_Lockable") %}
+- {{ decnpc(nearby.UUID).name }}: {% for slot, item in get_worn_equipment(nearby.UUID) %}{% for kw in item.keywords %}{% if kw.editorID == "zad_Lockable" %}{{ item.name }}; {% endif %}{% endfor %}{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}

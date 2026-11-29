@@ -18,7 +18,10 @@ bool Property npc_unequip_self_allowed Auto
 bool Property npc_equip_others_allowed Auto 
 bool Property npc_equip_player_allowed Auto 
 bool Property npc_equip_self_allowed Auto 
-bool Property quest_devices_allowed Auto 
+bool Property quest_devices_allowed Auto
+float Property npc_unlock_chance = 15.0 Auto
+float Property npc_unlock_smith_chance = 75.0 Auto
+float Property npc_unlock_cooldown_hours = 2.0 Auto
 
 Event OnInit() 
     npc_equip_others_allowed = true 
@@ -55,16 +58,74 @@ Function PageOptions()
     AddToggleOptionST("NPC_Unequip_Others","on other NPCs",npc_unequip_others_allowed)
     AddToggleOptionST("NPC_Unequip_Self","on themselves",npc_unequip_self_allowed)
     AddToggleOptionST("NPC_Unequip_Player","on the player",npc_unequip_player_allowed)
+    AddHeaderOption("NPC unlock without key: ")
+    AddHeaderOption("")
+    AddSliderOptionST("NPC_Unlock_Chance","Success chance",npc_unlock_chance,"{0}%")
+    AddSliderOptionST("NPC_Unlock_Smith_Chance","Success chance for smiths",npc_unlock_smith_chance,"{0}%")
+    AddSliderOptionST("NPC_Unlock_Cooldown","Cooldown after failure",npc_unlock_cooldown_hours,"{1} h")
+    AddEmptyOption()
     AddHeaderOption("                                      ")
     AddHeaderOption("Debug Options")
     AddHeaderOption("")
-    AddToggleOptionST("Quest_Devices_Allowed","Allow Quest Devices to be Equipped",quest_devices_allowed)
+    AddToggleOptionST("Quest_Devices_Allowed","Allow NPCs to lock/unlock Quest Devices",quest_devices_allowed)
     AddToggleOptionST("DebugKeyToggle","Debug functions key",debug_key_allowed)
     AddKeyMapOptionST("DebugKeySet", "Manage devices as an NPC", debug_key)
 EndFunction
 
 ; --------------------------------------------
-;  Player Action Key 
+;  NPC unlock
+; --------------------------------------------
+
+State NPC_Unlock_Chance
+    Event OnSliderOpenST()
+        SetSliderDialogStartValue(npc_unlock_chance)
+        SetSliderDialogDefaultValue(15.0)
+        SetSliderDialogRange(0.0, 100.0)
+        SetSliderDialogInterval(1.0)
+    EndEvent
+    Event OnSliderAcceptST(float value)
+        npc_unlock_chance = value
+        SetSliderOptionValueST(value, "{0}%")
+    EndEvent
+    Event OnHighlightST()
+        SetInfoText("Chance an NPC without the key unlocks a device. NPCs with the key always succeed.")
+    EndEvent
+EndState
+
+State NPC_Unlock_Smith_Chance
+    Event OnSliderOpenST()
+        SetSliderDialogStartValue(npc_unlock_smith_chance)
+        SetSliderDialogDefaultValue(75.0)
+        SetSliderDialogRange(0.0, 100.0)
+        SetSliderDialogInterval(1.0)
+    EndEvent
+    Event OnSliderAcceptST(float value)
+        npc_unlock_smith_chance = value
+        SetSliderOptionValueST(value, "{0}%")
+    EndEvent
+    Event OnHighlightST()
+        SetInfoText("Same, for blacksmiths.")
+    EndEvent
+EndState
+
+State NPC_Unlock_Cooldown
+    Event OnSliderOpenST()
+        SetSliderDialogStartValue(npc_unlock_cooldown_hours)
+        SetSliderDialogDefaultValue(2.0)
+        SetSliderDialogRange(0.0, 24.0)
+        SetSliderDialogInterval(0.5)
+    EndEvent
+    Event OnSliderAcceptST(float value)
+        npc_unlock_cooldown_hours = value
+        SetSliderOptionValueST(value, "{1} h")
+    EndEvent
+    Event OnHighlightST()
+        SetInfoText("Game hours an NPC can't attempt another unlock after failing.")
+    EndEvent
+EndState
+
+; --------------------------------------------
+;  Player Action Key
 ; --------------------------------------------
 
 State PlayerActionKeyToggle
