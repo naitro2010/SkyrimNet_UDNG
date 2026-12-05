@@ -19,8 +19,8 @@ bool Property npc_equip_others_allowed Auto
 bool Property npc_equip_player_allowed Auto 
 bool Property npc_equip_self_allowed Auto 
 bool Property quest_devices_allowed Auto
-float Property npc_unlock_chance = 15.0 Auto
-float Property npc_unlock_smith_chance = 75.0 Auto
+float Property npc_unlock_chance = 100.0 Auto
+float Property npc_unlock_smith_chance = 100.0 Auto
 float Property npc_unlock_cooldown_hours = 2.0 Auto
 
 Event OnInit() 
@@ -79,7 +79,7 @@ EndFunction
 State NPC_Unlock_Chance
     Event OnSliderOpenST()
         SetSliderDialogStartValue(npc_unlock_chance)
-        SetSliderDialogDefaultValue(15.0)
+        SetSliderDialogDefaultValue(100.0)
         SetSliderDialogRange(0.0, 100.0)
         SetSliderDialogInterval(1.0)
     EndEvent
@@ -95,7 +95,7 @@ EndState
 State NPC_Unlock_Smith_Chance
     Event OnSliderOpenST()
         SetSliderDialogStartValue(npc_unlock_smith_chance)
-        SetSliderDialogDefaultValue(75.0)
+        SetSliderDialogDefaultValue(100.0)
         SetSliderDialogRange(0.0, 100.0)
         SetSliderDialogInterval(1.0)
     EndEvent
@@ -366,4 +366,4 @@ State NPC_Unequip_Others
     Event OnHighlightST()
         SetInfoText("Will allow the NPCs to unequip devices on other NPCs.\n")
     EndEvent
-EndState
+EndState
