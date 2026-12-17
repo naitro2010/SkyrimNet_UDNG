@@ -2,7 +2,7 @@
   "author": "naitro2010",
   "icon": "listing",
   "id": "naitro2010.skyrimnet-ddudng",
-  "min_skyrimnet_version": "0.25.0",
+  "min_skyrimnet_version": "1.4.2",
   "mods": [
     {
       "file": "UnforgivingDevices.esp",
@@ -28,5 +28,5 @@
   ],
   "title": "SkyrimNet_DDUDNG",
   "type": "bundle",
-  "version": "0.12.0"
+  "version": "0.13.0"
 }
