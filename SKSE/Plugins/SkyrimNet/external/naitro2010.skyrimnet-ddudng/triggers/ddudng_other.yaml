@@ -1,22 +1,14 @@
-name: "ddudng_other"
-description: ""
-
+name: ddudng_other
 eventCriteria:
-  eventType: "mod_event"
+  eventType: mod_event
   schemaConditions:
-    - fieldPath: "event_name"
-      operator: "equals"
-      value: "SkyrimNetDDUDNG_Event"
+    - fieldPath: event_name
+      operator: equals
+      value: SkyrimNetDDUDNG_Event
       caseSensitive: false
-
+audience: nearby_npcs
 response:
-  type: "direct_narration"
+  type: direct_narration
   content: "{{ event_json.str_arg }}"
-
-audience: "nearby_npcs"
-
 enabled: true
-interrupt: true
-probability: 1
 cooldownSeconds: 30
-priority: 1

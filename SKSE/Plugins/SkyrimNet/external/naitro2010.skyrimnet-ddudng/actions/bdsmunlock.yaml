@@ -1,0 +1,23 @@
+name: BDSMUNLOCK
+description: Use when you want to unlock BDSM gear on someone else.
+parameterMapping:
+  - type: dynamic
+    name: actorUUID
+    description: The person wearing BDSM gear to unlock.
+    slot: actorUUID
+    kind: actor
+  - type: dynamic
+    name: formID
+    description: The BDSM Gear
+    slot: formID
+    kind: choice
+    choicesFrom: WornDDNGDevices(actorUUID)
+    dependsOn: actorUUID
+enabled: true
+defaultPriority: 1
+version: 2
+nativeHandler: DDUDNG.BDSMUNLOCK
+label: bdsm unlock
+summary: Unlock BDSM gear on someone else nearby.
+focusWhen: true
+minConfidence: 0.05

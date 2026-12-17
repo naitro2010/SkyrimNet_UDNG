@@ -10,7 +10,7 @@ eventCriteria:
       operator: contains
       value: cumming
       caseSensitive: false
-audience: everyone
+audience: nearby_npcs
 response:
   type: direct_narration
   content: "{{ event_json.str_arg }}"

@@ -1,0 +1,51 @@
+name: BDSMACTIVATE
+description: Use when you want to activate a vibrator or BDSM toys on someone else.
+parameterMapping:
+  - type: dynamic_uuid
+    name: actorUUID
+    description: The person to activate a vibrator or BDSM toy on.
+    slot: actorUUID
+    kind: actor
+  - type: dynamic
+    name: duration
+    description: The duration to activate the toy for in seconds
+    slot: duration
+    kind: choice
+    choices:
+      - 5
+      - 10
+      - 15
+      - 20
+      - 25
+      - 30
+      - 60
+  - type: dynamic
+    name: strength
+    description: The strength to set the toy to from 1 to 10 with 10 being the strongest
+    slot: strength
+    kind: choice
+    choices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+  - type: dynamic
+    name: formID
+    description: The vibrator or BDSM toy
+    slot: formID
+    kind: choice
+    choicesFrom: WornDDNGDevices(actorUUID)
+    dependsOn: actorUUID
+enabled: true
+defaultPriority: 1
+version: 2
+nativeHandler: DDUDNG.ACTIVATE
+label: bdsm activate
+summary: Activate a vibrator or BDSM toy on someone nearby or yourself.
+minConfidence: 0.05

@@ -1,21 +1,13 @@
-name: "ddudng_context"
-description: ""
-
+name: ddudng_context
 eventCriteria:
-  eventType: "mod_event"
+  eventType: mod_event
   schemaConditions:
-    - fieldPath: "event_name"
-      operator: "equals"
-      value: "SkyrimNetDDUDNG_Event"
-
+    - fieldPath: event_name
+      operator: equals
+      value: SkyrimNetDDUDNG_Event
+audience: nearby_npcs
 response:
-  type: "persistent_generic"
+  type: persistent_generic
   content: "{{ event_json.str_arg }}"
-
-audience: "nearby_npcs"
-
 enabled: true
-interrupt: false
-probability: 1
-cooldownSeconds: 0
-priority: 1
+priority: 10

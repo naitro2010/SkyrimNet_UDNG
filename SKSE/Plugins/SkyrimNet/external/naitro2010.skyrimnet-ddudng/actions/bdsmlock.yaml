@@ -1,0 +1,22 @@
+name: BDSMLOCK
+description: Use when you want to lock BDSM gear on someone else.
+parameterMapping:
+  - type: dynamic_uuid
+    name: actorUUID
+    description: The person to lock BDSM gear on.
+    slot: actorUUID
+    kind: actor
+  - type: dynamic
+    name: formID
+    description: The BDSM Gear
+    slot: formID
+    kind: choice
+    choicesFrom: AvailableDDNGDevices(npc.UUID)
+enabled: true
+defaultPriority: 1
+version: 2
+nativeHandler: DDUDNG.BDSMLOCK
+label: bdsm lock
+summary: Lock BDSM gear on someone nearby or yourself.
+focusWhen: true
+minConfidence: 0.05

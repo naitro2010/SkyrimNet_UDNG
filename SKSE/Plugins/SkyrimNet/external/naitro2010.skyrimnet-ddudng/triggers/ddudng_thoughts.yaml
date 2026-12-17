@@ -6,9 +6,9 @@ eventCriteria:
       operator: equals
       value: SkyrimNetDDUDNG_Event
       caseSensitive: false
-audience: player
+audience: nearby_npcs
 response:
   type: player_thought
   content: "{{ event_json.str_arg }}"
 enabled: true
-cooldownSeconds: 5
+cooldownSeconds: 30
